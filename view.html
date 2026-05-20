@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Issue — Issue Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <span class="navbar-brand">issue<span>.</span>track</span>
+  <button class="btn btn-ghost btn-sm" onclick="logout()">Sign out</button>
+</nav>
+
+<main class="main-content">
+  <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+
+  <div class="view-card">
+    <div class="view-header">
+      <h1 id="view-summary">Loading…</h1>
+      <div class="view-meta">
+        <span id="view-priority-badge"></span>
+        <span id="view-status-badge"></span>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-field">
+        <label>Reporter</label>
+        <span id="view-reporter">—</span>
+      </div>
+      <div class="detail-field">
+        <label>Project</label>
+        <span id="view-project">—</span>
+      </div>
+      <div class="detail-field">
+        <label>Date Created</label>
+        <span id="view-created">—</span>
+      </div>
+      <div class="detail-field">
+        <label>Target Date</label>
+        <span id="view-target">—</span>
+      </div>
+      <div class="detail-field">
+        <label>Assigned To</label>
+        <span id="view-assignee">—</span>
+    </div>
+
+    <div class="detail-desc">
+      <label>Description</label>
+      <p id="view-desc" style="font-size:0.9rem;line-height:1.6;color:var(--text-muted)">—</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Change Assigned Person</label>
+      <select id="edit-assigned" class="form-select">
+         <option value="">Unassigned</option>
+         <option value="John">John</option>
+         <option value="Sarah">Sarah</option>
+           <option value="Mike">Mike</option>
+      </select>
+  <button class="btn btn-primary btn-sm" onclick="updateAssigned()">Update</button>
+</div>
+
+    <!-- Resolve section (hidden when already resolved) -->
+    <div class="resolution-box" id="resolve-section">
+      <h3>Resolve Issue</h3>
+      <div class="form-group">
+        <label class="form-label" for="resolutionText">Resolution notes</label>
+        <textarea id="resolutionText" class="form-control" placeholder="Describe how the issue was resolved..."></textarea>
+      </div>
+      <div style="display:flex;gap:0.75rem;margin-top:0.5rem">
+        <button class="btn btn-success" onclick="resolveIssue()">✓ Mark Resolved</button>
+        <button class="btn btn-danger" onclick="confirmDelete()">Delete Issue</button>
+      </div>
+    </div>
+
+    <!-- Shown when already resolved -->
+    <div class="resolution-box" id="resolved-info" style="display:none">
+      <h3 style="color:var(--success)">✓ Resolved</h3>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin:0.25rem 0 0.75rem">
+        Resolved on <strong id="res-date"></strong>
+      </p>
+      <p id="res-text" style="font-size:0.9rem;line-height:1.6"></p>
+      <button class="btn btn-danger btn-sm" style="margin-top:1rem" onclick="confirmDelete()">Delete Issue</button>
+    </div>
+
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+  initViewPage();
+  function confirmDelete() {
+    if (confirm('Delete this issue? This cannot be undone.')) deleteIssue();
+  }
+</script>
+</body>
+</html>

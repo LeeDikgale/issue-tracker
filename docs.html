@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — Issue Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .docs-body { max-width: 720px; }
+    .docs-body h2 { font-size: 1.5rem; font-weight: 600; margin: 2rem 0 0.75rem; }
+    .docs-body h3 { font-size: 1rem; font-weight: 600; color: var(--accent); margin: 1.5rem 0 0.5rem; font-family: var(--mono); }
+    .docs-body p  { font-size: 0.9rem; line-height: 1.75; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .docs-body ul { margin: 0.5rem 0 1rem 1.5rem; }
+    .docs-body li { font-size: 0.875rem; color: var(--text-muted); line-height: 1.8; }
+    .docs-body strong { color: var(--text); }
+    .docs-body hr   { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .tag {
+      display: inline-block;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 8px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <span class="navbar-brand">issue<span>.</span>track</span>
+  <div style="display:flex;gap:0.75rem">
+    <a href="dashboard.html" class="btn btn-ghost btn-sm">← Dashboard</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<main class="main-content docs-body">
+
+  <h2>Bug Tracker — Documentation</h2>
+  <p>A lightweight issue tracking system built with plain HTML, CSS, and vanilla JavaScript. No backend, no build tools — just open <span class="tag">index.html</span> and go.</p>
+
+  <hr>
+
+  <h3>OVERVIEW</h3>
+  <p>This project demonstrates frontend UI patterns using a custom dark theme, JavaScript DOM manipulation, and localStorage-based data persistence. It supports creating, viewing, filtering, resolving, and deleting issues.</p>
+
+  <hr>
+
+  <h3>PAGES</h3>
+  <ul>
+    <li><strong>index.html</strong> — Authentication gate. Default: <code>admin@gmail.com</code> / <code>admin123</code></li>
+    <li><strong>dashboard.html</strong> — Issue list with stats, filters, and create modal</li>
+    <li><strong>view.html</strong> — Full issue detail, resolve, and delete</li>
+    <li><strong>docs.html</strong> — This page</li>
+  </ul>
+
+  <hr>
+
+  <h3>FILE STRUCTURE</h3>
+  <ul>
+    <li><span class="tag">index.html</span> — Login page</li>
+    <li><span class="tag">dashboard.html</span> — Main dashboard</li>
+    <li><span class="tag">view.html</span> — Issue detail view</li>
+    <li><span class="tag">docs.html</span> — Documentation</li>
+    <li><span class="tag">app.js</span> — All JavaScript (auth, CRUD, UI)</li>
+    <li><span class="tag">style.css</span> — All styles</li>
+  </ul>
+
+  <hr>
+
+  <h3>FEATURES</h3>
+  <ul>
+    <li>Login with client-side auth and session guard</li>
+    <li>Create issues via modal form with validation</li>
+    <li>Filter issues by status and priority</li>
+    <li>View full issue details on a dedicated page</li>
+    <li>Resolve issues with a resolution note</li>
+    <li>Delete issues permanently</li>
+    <li>Live stat counters (Open / In Progress / Resolved)</li>
+    <li>Data persisted in <strong>localStorage</strong></li>
+  </ul>
+
+  <hr>
+
+  <h3>ISSUE FIELDS</h3>
+  <ul>
+    <li><strong>Summary</strong> — Short title (required)</li>
+    <li><strong>Description</strong> — Full detail (optional)</li>
+    <li><strong>Reporter</strong> — Who raised it (required)</li>
+    <li><strong>Project</strong> — Which project it belongs to (required)</li>
+    <li><strong>Priority</strong> — Low / Medium / High</li>
+    <li><strong>Status</strong> — Open / In Progress / Resolved</li>
+    <li><strong>Target Date</strong> — Expected resolution date (required)</li>
+  </ul>
+
+  <hr>
+
+  <h3>HOW TO RUN</h3>
+  <ul>
+    <li>Download or clone the project folder</li>
+    <li>Open <span class="tag">index.html</span> directly in a browser (no server needed)</li>
+    <li>Sign in with the demo credentials</li>
+  </ul>
+
+  <hr>
+
+  <h3>LIMITATIONS</h3>
+  <ul>
+    <li>No real authentication — client-side only</li>
+    <li>Data stored in browser localStorage (clears with browser data)</li>
+    <li>No multi-user or role support</li>
+  </ul>
+
+  <hr>
+
+  <h3>FUTURE IMPROVEMENTS</h3>
+  <ul>
+    <li>Backend + database integration</li>
+    <li>User roles and permissions</li>
+    <li>Search and full-text filtering</li>
+    <li>Analytics and reporting charts</li>
+    <li>Email notifications</li>
+  </ul>
+
+  <hr>
+  <p style="font-size:0.8rem">Author: Tristan Bezuidenhout &nbsp;·&nbsp; For educational purposes</p>
+  <br>
+
+</main>
+
+<script src="app.js"></script>
+<script>guardAuth();</script>
+</body>
+</html>
